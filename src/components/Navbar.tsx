@@ -91,40 +91,40 @@ export default function Navbar({ currentUser, onRoleSwitched, activeTab, onTabCh
       : 'https://portal-proad.vercel.app');
 
   return (
-    <header className="border-b border-white/10 bg-slate-900/90 backdrop-blur-md sticky top-0 z-40 px-6 py-3.5 shadow-xl">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Identidade SIG-CLIMA */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-cyan-500/10">
-            <Snowflake className="w-6 h-6 animate-pulse" />
+    <header className="sticky top-0 z-40 h-[54px] border-b-[2.5px] border-[#009FDF] bg-[#353C7C] px-4 md:px-6 text-white shadow-md flex items-center">
+      <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-4">
+        {/* Identidade Oficial UERN + SIG-CLIMA */}
+        <div className="flex items-center gap-3.5 shrink-0">
+          <div className="flex flex-col items-start leading-none">
+            <img
+              src="/logo-uern-branca.png"
+              alt="UERN"
+              className="h-[19px] w-auto object-contain"
+            />
+            <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.13em] text-[#C7E8FA] whitespace-nowrap">
+              SIG-CLIMA • Climatização
+            </span>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-400">UERN • PROAD</span>
-              <span className="text-[10px] bg-cyan-500/10 text-cyan-300 px-2 py-0.5 rounded-full border border-cyan-500/30 font-semibold flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-cyan-400" /> SIG-CLIMA
-              </span>
-            </div>
-            <h1 className="text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
-              <span>Gestão de Climatização e Refrigeração</span>
-            </h1>
-          </div>
+          <div className="hidden h-7 w-px bg-white/20 md:block" />
+          <span className="hidden md:inline-block text-xs font-semibold text-white/90 whitespace-nowrap">
+            Gestão de Climatização e Refrigeração • PROAD
+          </span>
         </div>
 
         {/* User Info & Persona Switcher */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2.5 shrink-0">
           {/* Seletor de Persona para Testes Rápidos */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-white/15 text-xs text-slate-200 transition shadow-sm"
+              className="flex h-[34px] items-center gap-2 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs text-white transition cursor-pointer"
               title="Trocar perfil de acesso"
             >
               <div className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <div className="text-left hidden sm:block">
-                <div className="font-semibold text-white leading-tight">{currentUser?.nome}</div>
-                <div className="text-[10px] text-slate-400">
+              <div className="text-left hidden sm:block leading-tight">
+                <div className="max-w-[140px] truncate text-[11.5px] font-bold text-white">{currentUser?.nome}</div>
+                <div className="max-w-[140px] truncate text-[9.5px] text-[#C7E8FA]">
                   {currentUser?.role === 'ADMIN' && '👑 Admin PROAD'}
                   {currentUser?.role === 'DEMANDANTE' && `🏛️ ${currentUser?.unidadeSigla || 'Unidade'}`}
                   {currentUser?.role === 'EMPRESA' && (currentUser?.empresaRazaoSocial ? `🛠️ ${currentUser.empresaRazaoSocial}` : '🛠️ L O DOS SANTOS')}
